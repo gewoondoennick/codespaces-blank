@@ -87,4 +87,11 @@ def reageer():
     else:
         wilco_tekst = denk_na_met_groq(klant_tekst)
         
-    audio_pad = genereer_audio(wilco_tekst,
+    audio_pad = genereer_audio(wilco_tekst, f"reactie_{uuid.uuid4().hex}.mp3")
+    gather = Gather(input='speech', action='/respond', speechTimeout='auto', language='nl-NL')
+    gather.play(request.host_url + audio_pad)
+    resp.append(gather)
+    return str(resp)
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
