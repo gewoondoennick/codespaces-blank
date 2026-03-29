@@ -11,10 +11,11 @@ if not os.path.exists('static'):
 app = Flask(__name__, static_url_path='/static')
 
 # ==========================================
-# 🛑 JOUW INGEVULDE SLEUTELS (HOUD DEZE GEHEIM!):
+# 🔒 VEILIGHEIDS-UPDATE: Sleutels verstopt voor GitHub!
+# Manus vult de echte in op Render via Environment Variables.
 # ==========================================
-ELEVENLABS_API_KEY = "sk_acd0874baeea0f8891395490735246149b59c701c7ad9125"
-GROQ_API_KEY = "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"
+ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY", "VERSTOPT")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "VERSTOPT")
 VOICE_ID = "KMO1oZ40uZdePc9to9nC" # Wolf stem
 
 # ==========================================
@@ -86,11 +87,4 @@ def reageer():
     else:
         wilco_tekst = denk_na_met_groq(klant_tekst)
         
-    audio_pad = genereer_audio(wilco_tekst, f"reactie_{uuid.uuid4().hex}.mp3")
-    gather = Gather(input='speech', action='/respond', speechTimeout='auto', language='nl-NL')
-    gather.play(request.host_url + audio_pad)
-    resp.append(gather)
-    return str(resp)
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    audio_pad = genereer_audio(wilco_tekst,
